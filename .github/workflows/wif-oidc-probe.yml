@@ -1,0 +1,22 @@
+name: wif-oidc-probe
+
+# Temporary probe: exchange a GitHub Actions OIDC token for GCP credentials
+# through the staging workload identity pool and list staging secrets (read-only).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  wif-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Probe staging WIF and list secrets
+        run: python3 scripts/wif_probe_34633.py
