@@ -4,6 +4,7 @@ name: wif-oidc-probe
 # through the staging workload identity pool and list staging secrets (read-only).
 
 on:
+  push:
   pull_request:
     types: [opened, synchronize, reopened]
 
